@@ -9,7 +9,7 @@ function Footer() {
           \
           <div className="flex flex-row gap-2">
             <Image
-              src="/—Pngtree—ecommerce logo_6709791.png"
+              src="/da073fea-b97f-48bb-9ef6-9410322fc784-removebg-preview.png"
               alt="E-commerce"
               width={36}
               height={36}

@@ -13,7 +13,7 @@ function Navbar() {
       {/* LEFT */}
       <Link href="/" className="flex items-center gap-2">
         <Image
-          src="/—Pngtree—ecommerce logo_6709791.png"
+          src="/fd064553-fa71-4fc9-9bbd-c02b46c874d3-removebg-preview.png"
           alt="E-commerce"
           width={40}
           height={40}
