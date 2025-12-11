@@ -14,68 +14,84 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 const categories = [
   {
     name: "All",
-    icon: <ShoppingBasket className="w-4 h-4" />,
+    icon: ShoppingBasket,
     slug: "all",
   },
   {
     name: "T-shirts",
-    icon: <Shirt className="w-4 h-4" />,
+    icon: Shirt,
     slug: "t-shirts",
   },
   {
     name: "Shoes",
-    icon: <Footprints className="w-4 h-4" />,
+    icon: Footprints,
     slug: "shoes",
   },
   {
     name: "Accessories",
-    icon: <Glasses className="w-4 h-4" />,
+    icon: Glasses,
     slug: "accessories",
   },
   {
     name: "Bags",
-    icon: <Briefcase className="w-4 h-4" />,
+    icon: Briefcase,
     slug: "bags",
   },
   {
     name: "Dresses",
-    icon: <Venus className="w-4 h-4" />,
+    icon: Venus,
     slug: "dresses",
   },
   {
     name: "Jackets",
-    icon: <Shirt className="w-4 h-4" />,
+    icon: Shirt,
     slug: "jackets",
   },
   {
     name: "Gloves",
-    icon: <Hand className="w-4 h-4" />,
+    icon: Hand,
     slug: "gloves",
   },
 ];
+
 function Categories() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathName = usePathname();
   const selectedCategory = searchParams.get("category");
-  const handleChange = (value: string | null) => {
+
+  const handleChange = (value: string) => {
     const params = new URLSearchParams(searchParams);
-    params.set("category", value || "all");
+    params.set("category", value);
     router.push(`${pathName}?${params.toString()}`, { scroll: false });
   };
-  console.log(selectedCategory);
+
   return (
-    <div className="bg-gray-100 mb-3 text-sm  grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grrid-cols-6 xl:grid-cols-8 gap-2 bg-gray p-2 rounded-lg">
+    <div
+      className="w-full py-4 px-3 bg-white shadow-sm rounded-xl grid 
+    grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3"
+    >
       {categories.map((category) => {
+        const isActive =
+          category.slug === selectedCategory ||
+          (selectedCategory === null && category.slug === "all");
+        const Icon = category.icon;
+
         return (
-          <div
-            className={`flex items-center justify-center gap-2 cursor-pointer px-2 py-1 rounded-md ${category.slug === selectedCategory ? "bg-white" : "text-gray-500"}`}
-            key={category.name}
+          <button
+            key={category.slug}
             onClick={() => handleChange(category.slug)}
+            className={`flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all
+              ${
+                isActive
+                  ? "bg-red-300 text-white border-red-600 shadow-md"
+                  : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100"
+              }
+            `}
           >
-            {category.icon}
-            {category.name}
-          </div>
+            <Icon className="w-5 h-5" />
+            <span className="text-xs font-medium">{category.name}</span>
+          </button>
         );
       })}
     </div>
